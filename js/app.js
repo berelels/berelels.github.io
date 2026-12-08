@@ -94,6 +94,7 @@
     '<path d="M170 110V-1140L475 -830V-690H320V-30H475V110Z"/><path d="M670 110V-30H825V-690H670V-830L975 -1140V110Z"/>';
   const ICON = {
     glyph: `<svg viewBox="170 -1140 805 1250" aria-hidden="true" fill="currentColor">${GLYPH_PATHS}</svg>`,
+    wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.79h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89a9.83 9.83 0 0 1 6.99 2.9 9.83 9.83 0 0 1 2.89 7c0 5.45-4.44 9.88-9.89 9.88M20.46 3.49A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.9 11.9 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.42"/></svg>',
     mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>',
   };
 
@@ -157,7 +158,7 @@
         <ul>${LINKS.slice(0, 3).map(([h, l, k]) => `<li><a class="link-u" href="${BASE}${h}" data-i18n="${k}">${l}</a></li>`).join('')}</ul>
         <ul>${LINKS.slice(3).map(([h, l, k]) => `<li><a class="link-u" href="${BASE}${h}" data-i18n="${k}">${l}</a></li>`).join('')}</ul>
         <ul>
-          <li><a class="link-u" href="https://www.instagram.com/catta.studios/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a class="link-u" href="https://www.instagram.com/berelels.dev/" target="_blank" rel="noopener">Instagram</a></li>
           <li><a class="link-u" href="https://github.com/berelels" target="_blank" rel="noopener">GitHub</a></li>
           <li><a class="link-u" href="https://www.linkedin.com/in/berelels/" target="_blank" rel="noopener">LinkedIn</a></li>
         </ul>
@@ -169,6 +170,13 @@
         </div>
       </div>
       <div class="footer__mark"><span class="footer__hint" aria-hidden="true" data-i18n="${touch ? 'footer.tap' : 'footer.hint'}">${touch ? 'tap the letters' : 'hover the letters'}</span></div>`;
+
+    const wa = document.createElement('a');
+    wa.className = 'wa';
+    wa.href = 'https://wa.me/553798384627';
+    wa.target = '_blank';
+    wa.rel = 'noopener';
+    wa.innerHTML = `<span class="wa__text"><span data-i18n="wa.label">Chat on WhatsApp</span></span><span class="wa__icon">${ICON.wa}</span>`;
 
     const cursor = document.createElement('div');
     cursor.className = 'cursor';
@@ -183,7 +191,7 @@
     const wrapper = $('[data-barba="wrapper"]');
     document.body.prepend(veil, nav, drawer);
     wrapper.after(cta, footer);
-    document.body.append(cursor);
+    document.body.append(wa, cursor);
   }
 
   /* ---------- relógio ---------- */
@@ -771,17 +779,18 @@
       gsap.set(panel, { scale: 1.08, transformOrigin: '50% 0%' });
       gsap.set(center, { scale: Math.max(1, Math.min(1.18, fit)) });
       gsap.set(rest, { opacity: 0, y: 14 });
+      document.body.classList.add('is-intro');
       const tl = gsap.timeline({ delay: Page.heroDelay });
       tl.add(morphIn(items, { turns: 3, step: 0.26, stagger: 0.06 }));
       tl.to(panel, { scale: 1, duration: 1.25, ease: 'expo.inOut' }, '+=0.25')
         .to(center, { scale: 1, duration: 1.25, ease: 'expo.inOut' }, '<')
         .to(rest, { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', stagger: 0.08 }, '-=0.45')
-        .call(() => { lenis && lenis.start(); Page.introDone = true; Nav.onScroll(); });
+        .call(() => { document.body.classList.remove('is-intro'); lenis && lenis.start(); Page.introDone = true; Nav.onScroll(); });
       // quem tem pressa pula a animação
       const skip = () => tl.progress() < 1 && tl.progress(1);
       const evs = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
       evs.forEach((e) => addEventListener(e, skip, { passive: true, once: true }));
-      Page.cleanups.push(() => { evs.forEach((e) => removeEventListener(e, skip)); lenis && lenis.start(); gsap.set($('.nav'), { clearProps: 'opacity,transform' }); });
+      Page.cleanups.push(() => { document.body.classList.remove('is-intro'); evs.forEach((e) => removeEventListener(e, skip)); lenis && lenis.start(); gsap.set($('.nav'), { clearProps: 'opacity,transform' }); });
     },
 
     // capas dos projetos: cada uma tem um loop próprio, que roda só na tela e acelera no hover

@@ -93,10 +93,10 @@ PARTS = {p.stem: p.read_text() for p in (HERE / 'parts').glob('*.html')}
 ORG = {
     '@type': 'ProfessionalService', '@id': SITE + '/#org', 'name': 'Catta Studios', 'url': SITE + '/',
     'logo': SITE + '/assets/brand/icone-180.png', 'image': SITE + '/assets/img/og/default.jpg',
-    'email': 'gabrieldiasdev@proton.me', 'areaServed': {'@type': 'Place', 'name': 'Worldwide'}, 'knowsLanguage': ['en', 'pt', 'es'],
+    'email': 'gabrieldiasdev@proton.me', 'telephone': '+553798384627', 'areaServed': {'@type': 'Place', 'name': 'Worldwide'}, 'knowsLanguage': ['en', 'pt', 'es'],
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Divinópolis', 'addressRegion': 'MG', 'addressCountry': 'BR'},
     'founder': {'@type': 'Person', '@id': SITE + '/studio/#gabriel', 'name': 'Gabriel Dias', 'jobTitle': 'Founder and developer', 'sameAs': ['https://github.com/berelels', 'https://www.linkedin.com/in/berelels/']},
-    'sameAs': ['https://www.instagram.com/catta.studios/', 'https://github.com/berelels', 'https://www.linkedin.com/in/berelels/'],
+    'sameAs': ['https://www.instagram.com/berelels.dev/', 'https://github.com/berelels', 'https://www.linkedin.com/in/berelels/'],
 }
 APPS = {
     'hermes': {'@type': 'SoftwareApplication', 'name': 'Hermes ERP', 'applicationCategory': 'BusinessApplication', 'operatingSystem': 'Web', 'softwareVersion': 'beta', 'url': 'https://grupohermes.com.br/'},

@@ -729,7 +729,7 @@ body.ns-case .page > .case-body { border-radius: var(--radius); }
    CONTATO
    ============================================= */
 .contact-hero h1 { font-size: var(--text-display); max-width: 15ch; line-height: 1.02; letter-spacing: -0.045em; }
-.channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); padding: clamp(40px, 6vw, 80px) var(--gutter) 0; }
+.channels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); padding: clamp(40px, 6vw, 80px) var(--gutter) 0; }
 .channel { padding: 22px; border-radius: var(--radius-card); background: var(--bg-2); box-shadow: inset 0 0 0 1px var(--line); display: flex; flex-direction: column; gap: 6px; min-height: 170px; transition: background-color .4s var(--ease), color .4s; }
 .channel:hover { background: var(--firmamento); color: var(--papel); --fg-dim: rgba(244,242,236,.8); }
 .channel .k { font-family: var(--font-mono); font-size: .76rem; color: var(--fg-dim); }
@@ -1049,3 +1049,27 @@ html:not(.js) .tabs__panel[hidden] { display: flex; }
 .consent__row button { flex: 1 1 8rem; min-height: 44px; padding: 8px 16px; font: inherit; font-weight: 700; color: inherit; background: transparent; border: 1px solid currentColor; border-radius: 8px; cursor: pointer; }
 .consent__row button:hover { background: #fff; color: var(--cta-bg); }
 .consent :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* bolha do WhatsApp: abre o texto no hover ou no foco */
+.wa {
+  position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 80;
+  display: grid; grid-template-columns: 0fr auto; align-items: center;
+  border-radius: 999px; background: #25d366; color: var(--tinta);
+  box-shadow: 0 12px 30px -12px rgba(15, 18, 24, .5);
+  transition: grid-template-columns .22s cubic-bezier(.23, 1, .32, 1), opacity .2s ease, visibility .2s;
+}
+.wa__text { overflow: hidden; min-width: 0; white-space: nowrap; font-weight: 600; font-size: .92rem; }
+.wa__text span { display: block; padding-left: 20px; }
+.wa__icon { width: 56px; height: 56px; display: grid; place-items: center; }
+.wa__icon svg { width: 28px; height: 28px; }
+.wa:focus-visible { grid-template-columns: 1fr auto; }
+@media (hover: hover) and (pointer: fine) { .wa:hover { grid-template-columns: 1fr auto; } }
+/* some nas animações de fundo azul e com o menu do celular aberto */
+body:has(.veil.is-on) .wa, body.is-intro .wa, body.drawer-open .wa { opacity: 0; visibility: hidden; }
+/* no painel da home, o "Vamos conversar?" abre espaço para a bolha */
+.hhero__foot { right: max(var(--gutter), 88px); }
+@media (min-width: 941px) and (max-width: 1100px) { .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 561px) and (max-width: 940px) { .channels { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hhero__foot { right: var(--gutter); bottom: 88px; } }
+/* o zoom da abertura não pode alargar a página no celular */
+.hhero { overflow: clip; }
