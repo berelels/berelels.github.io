@@ -10,6 +10,9 @@ from bs4 import BeautifulSoup, MarkupResemblesLocatorWarning
 warnings.filterwarnings('ignore', category=MarkupResemblesLocatorWarning)  # traduções curtas parecem nome de arquivo
 V = str(int(time.time()))
 
+# Medição do Google Ads: 'AW-123456789/rotulo' da ação de conversão. Vazio = site sem tag, sem cookie e sem botão de aceitar.
+ADS = ''
+
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT
@@ -23,8 +26,11 @@ BOOT = ("(function(d,l){d.classList.add('js');addEventListener('load',function()
         "if(!s&&!/bot|crawl|spider|slurp/i.test(navigator.userAgent)){var b=(navigator.language||'').slice(0,2);if(b=='pt'||b=='es')s=b}"
         "if(s=='pt'||s=='es')l.replace('/'+s+p+l.search+l.hash)}catch(e){}})(document.documentElement,location)")
 BOOT_HASH = base64.b64encode(hashlib.sha256(BOOT.encode()).digest()).decode()
-CSP = ("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-" + BOOT_HASH + "'; "
-       "style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+# origens que a tag do Google Ads exige: developers.google.com/tag-platform/security/guides/csp
+G_SCRIPT = ' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com' if ADS else ''
+G_DATA = G_SCRIPT + ' https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com.br' if ADS else ''
+CSP = ("default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-" + BOOT_HASH + "'" + G_SCRIPT + "; "
+       "style-src 'self' 'unsafe-inline'; img-src 'self' data:" + G_DATA + "; font-src 'self'; connect-src 'self'" + G_DATA + (' https://ad.doubleclick.net; frame-src https://www.googletagmanager.com; ' if ADS else '; ') +
        "object-src 'none'; base-uri 'self'; form-action 'self' mailto:")
 
 HEAD = '''<!DOCTYPE html>
@@ -40,7 +46,7 @@ HEAD = '''<!DOCTYPE html>
   <link rel="canonical" href="{url}" />
 {alternates}
   <meta name="theme-color" content="#3f6ca8" />
-  <meta name="color-scheme" content="light" />
+  <meta name="color-scheme" content="light" />{ads}
   <meta property="og:title" content="{title}" />
   <meta property="og:description" content="{desc}" />
   <meta property="og:type" content="website" />
@@ -93,7 +99,7 @@ PARTS = {p.stem: p.read_text() for p in (HERE / 'parts').glob('*.html')}
 ORG = {
     '@type': 'ProfessionalService', '@id': SITE + '/#org', 'name': 'Catta Studios', 'url': SITE + '/',
     'logo': SITE + '/assets/brand/icone-180.png', 'image': SITE + '/assets/img/og/default.jpg',
-    'email': 'gabrieldiasdev@proton.me', 'telephone': '+553798384627', 'areaServed': {'@type': 'Place', 'name': 'Worldwide'}, 'knowsLanguage': ['en', 'pt', 'es'],
+    'email': 'gabrieldiasdev@proton.me', 'telephone': '+5537998384627', 'areaServed': {'@type': 'Place', 'name': 'Worldwide'}, 'knowsLanguage': ['en', 'pt', 'es'],
     'address': {'@type': 'PostalAddress', 'addressLocality': 'Divinópolis', 'addressRegion': 'MG', 'addressCountry': 'BR'},
     'founder': {'@type': 'Person', '@id': SITE + '/studio/#gabriel', 'name': 'Gabriel Dias', 'jobTitle': 'Founder and developer', 'sameAs': ['https://github.com/berelels', 'https://www.linkedin.com/in/berelels/']},
     'sameAs': ['https://www.instagram.com/berelels.dev/', 'https://github.com/berelels', 'https://www.linkedin.com/in/berelels/'],
@@ -152,7 +158,7 @@ def schema(key, path, url, title, desc, lang, body, nav):
                 spec['unitText'] = 'MONTH'
             graph.append({'@type': 'Service', 'name': names[i], 'serviceType': names[i], 'description': soup.select_one(f'#{i} .svc__desc').get_text(), 'provider': {'@id': SITE + '/#org'}, 'areaServed': {'@type': 'Place', 'name': 'Worldwide'},
                           'offers': {'@type': 'Offer', 'url': url + '#' + i, 'priceCurrency': cur, 'priceSpecification': spec}})
-    if key == 'contact':
+    if '<section class="faq">' in body:
         soup = BeautifulSoup(body, 'html.parser')
         graph.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': it.select_one('.acc__q').get_text(strip=True), 'acceptedAnswer': {'@type': 'Answer', 'text': it.select_one('.acc__a').get_text(strip=True)}} for it in soup.select('.faq .acc__item')]})
     # "<" escapado: o JSON fica dentro de uma tag <script>
@@ -174,11 +180,14 @@ for f in sorted((HERE / 'pages').glob('*.html')):
     path = m['path']
     key = re.search(r'data-title="(\w+)"', body).group(1)
     body = expand(body)
-    alts = [(LANGS[l][0], SITE + LANGS[l][2] + path) for l in LANGS] + [('x-default', SITE + path)]
+    # linhas com data-if="ads" ou data-if="noads" só entram no caso certo
+    body = '\n'.join(l for l in body.split('\n') if f'data-if="{"noads" if ADS else "ads"}"' not in l)
+    langs = m.get('langs', 'en pt es').split()
+    alts = [(LANGS[l][0], SITE + LANGS[l][2] + path) for l in langs] + ([('x-default', SITE + path)] if 'en' in langs else [])
     alternates = '\n'.join(f'  <link rel="alternate" hreflang="{h}" href="{u}" />' for h, u in alts)
-    urls.append((SITE + path, alts, lastmod(f)))
-    urls += [(SITE + LANGS[l][2] + path, alts, lastmod(f)) for l in ('pt', 'es')]
-    for lang, (htmllang, locale, pfx) in LANGS.items():
+    urls += [(SITE + LANGS[l][2] + path, alts, lastmod(f)) for l in langs]
+    for lang in langs:
+        htmllang, locale, pfx = LANGS[lang]
         d = I18N.get(lang, {})
         if lang == 'en':
             title, desc, page = m['title'], m['desc'], body
@@ -189,6 +198,7 @@ for f in sorted((HERE / 'pages').glob('*.html')):
         navhtml = ''.join(f'<a href="{pfx}{h}">{nav[k]}</a>' for k, h in (('nav.home', '/'), ('nav.work', '/work/'), ('nav.services', '/services/'), ('nav.studio', '/studio/'), ('nav.contact', '/contact/'), ('nav.privacy', '/privacy/')))
         url = SITE + pfx + path
         out = HEAD.format(htmllang=htmllang, csp=CSP, title=htmllib.escape(title), desc=htmllib.escape(desc), url=url, alternates=alternates, locale=locale, og=m.get('og', 'default'), v=V, boot=BOOT,
+                          ads=f'\n  <meta name="catta-ads" content="{ADS}" />' if ADS else '',
                           ld=schema(key, path, url, title, desc, lang, page, nav), nav=navhtml) + page.rstrip() + '\n' + FOOT.format(nav=navhtml, v=V)
         dest = OUT / (pfx + path).lstrip('/') / 'index.html'
         dest.parent.mkdir(parents=True, exist_ok=True)

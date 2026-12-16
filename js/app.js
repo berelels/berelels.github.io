@@ -108,6 +108,9 @@
   const chars = (s) =>
     [...s].map((c) => (c === ' ' ? '<span class="sp"></span>' : `<span class="ch${c === '\\' ? ' bs' : ''}">${c}</span>`)).join('');
 
+  // link do WhatsApp; nas páginas de anúncio a conversa já abre com o assunto escrito
+  const waLink = (text) => 'https://wa.me/553798384627' + (text ? '?text=' + encodeURIComponent(text) : '');
+
   /* ---------- moldura ---------- */
   function buildChrome() {
     const nav = document.createElement('header');
@@ -173,7 +176,7 @@
 
     const wa = document.createElement('a');
     wa.className = 'wa';
-    wa.href = 'https://wa.me/553798384627';
+    wa.href = waLink();
     wa.target = '_blank';
     wa.rel = 'noopener';
     wa.innerHTML = `<span class="wa__text"><span data-i18n="wa.label">Chat on WhatsApp</span></span><span class="wa__icon">${ICON.wa}</span>`;
@@ -184,7 +187,7 @@
     cursor.innerHTML = '<span class="cursor__label"><span class="cursor__text"></span></span>';
 
     const veil = document.createElement('div');
-    veil.className = 'veil is-on';
+    veil.className = $('[data-instant]') ? 'veil' : 'veil is-on';
     veil.setAttribute('aria-hidden', 'true');
     veil.innerHTML = '<div class="veil__stage"></div><span class="veil__where">Brasil · <span class="clock">--:--</span></span><span class="veil__count">000</span>';
 
@@ -743,8 +746,10 @@
       });
     },
 
-    // formulário sem servidor: monta o e-mail
+    // formulário sem servidor: monta o e-mail em inglês e a mensagem de WhatsApp em português e espanhol
     form(el) {
+      const byWa = PATH_LANG !== 'en';
+      if (byWa) el.elements.email.required = false;
       el.addEventListener('submit', (e) => {
         e.preventDefault();
         const f = new FormData(el);
@@ -758,7 +763,16 @@
           '',
           f.get('message') || '',
         ].join('\n');
-        location.href = `mailto:gabrieldiasdev@proton.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        document.dispatchEvent(new Event('catta:lead'));
+        if (byWa) {
+          const kindLabel = $('input[name="kind"]:checked + label', el).textContent;
+          const text = [`*${kindLabel}*`, ...body.split('\n').filter((l) => l && !/: $/.test(l))].join('\n');
+          const tab = window.open(waLink(text), '_blank');
+          if (tab) tab.opener = null;
+          else location.href = waLink(text);
+        } else {
+          location.href = `mailto:gabrieldiasdev@proton.me?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        }
         const note = $('.note', el);
         if (note) note.textContent = Lang.t('form.sent', 'Your email app should open now. If it doesn’t, write to gabrieldiasdev@proton.me.');
       });
@@ -901,6 +915,12 @@
         if (here) a.setAttribute('aria-current', 'page');
       });
       Lang.apply(container);
+      const waText = container.dataset.wa;
+      [$('.wa'), ...$$('[data-wa-link]', container)].forEach((a) => (a.href = waLink(waText)));
+      const ctaBtn = $('.cta-band .btn');
+      ctaBtn.href = waText ? waLink(waText) : `${BASE}contact/`;
+      ctaBtn.target = waText ? '_blank' : '';
+      ctaBtn.rel = 'noopener';
       Clock.tick();
       if (container.dataset.title) setTitle(container.dataset.title);
       this.ctx = gsap.context(() => {
@@ -941,7 +961,9 @@
       const l = b.dataset.lang;
       if (l === PATH_LANG) return;
       store.set('catta-lang', l);
-      location.href = (l === 'en' ? '/' : `/${l}/`) + location.pathname.slice(BASE.length) + location.hash;
+      // página que só existe em português: a troca leva aos serviços
+      const path = $('[data-barba="container"][data-only-pt]') ? 'services/' : location.pathname.slice(BASE.length) + location.hash;
+      location.href = (l === 'en' ? '/' : `/${l}/`) + path;
     }));
     startClock();
     Veil.init();
@@ -960,8 +982,8 @@
       document.documentElement.classList.add('ready');
       Page.heroDelay = 0;
       Page.init(container);
-    } else if (container.dataset.barbaNamespace === 'home') {
-      // o painel firmamento já é a abertura: o véu sai de cena sem onda
+    } else if (container.dataset.barbaNamespace === 'home' || container.hasAttribute('data-instant')) {
+      // o painel firmamento já é a abertura: o véu sai de cena sem onda (página de anúncio nem tem véu)
       Veil.el.classList.remove('is-on');
       document.documentElement.classList.add('ready');
       Page.heroDelay = 0.15;
