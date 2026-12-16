@@ -11,7 +11,7 @@ warnings.filterwarnings('ignore', category=MarkupResemblesLocatorWarning)  # tra
 V = str(int(time.time()))
 
 # Medição do Google Ads: 'AW-123456789/rotulo' da ação de conversão. Vazio = site sem tag, sem cookie e sem botão de aceitar.
-ADS = ''
+ADS = 'AW-11230139195/nEI1CJ_17M0dELum-eop'
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent

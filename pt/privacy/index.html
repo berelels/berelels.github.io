@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-QHvVmG48HbtY8ogpwufJV256AiFfGbAiNVrh9LuCK8U='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-QHvVmG48HbtY8ogpwufJV256AiFfGbAiNVrh9LuCK8U=' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com.br; font-src 'self'; connect-src 'self' https://www.googletagmanager.com https://www.googleadservices.com https://www.google.com https://googleads.g.doubleclick.net https://pagead2.googlesyndication.com https://www.google.com.br https://ad.doubleclick.net; frame-src https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; form-action 'self' mailto:" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Privacidade e cookies · Catta Studios</title>
   <meta name="description" content="O que o site da Catta Studios guarda e carrega, quais terceiros recebem dados e quem é o responsável, em linguagem simples." />
@@ -15,6 +15,7 @@
   <link rel="alternate" hreflang="x-default" href="https://cattastudios.com.br/privacy/" />
   <meta name="theme-color" content="#3f6ca8" />
   <meta name="color-scheme" content="light" />
+  <meta name="catta-ads" content="AW-11230139195/nEI1CJ_17M0dELum-eop" />
   <meta property="og:title" content="Privacidade e cookies · Catta Studios" />
   <meta property="og:description" content="O que o site da Catta Studios guarda e carrega, quais terceiros recebem dados e quem é o responsável, em linguagem simples." />
   <meta property="og:type" content="website" />
@@ -35,7 +36,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
   <link rel="preload" href="/assets/fonts/inter-Regular.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="/assets/fonts/jetbrains-mono-Bold.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="/css/style.css?v=1797428624" />
+  <link rel="stylesheet" href="/css/style.css?v=1797429137" />
   <script>(function(d,l){d.classList.add('js');addEventListener('load',function(){if(!window.gsap){d.classList.remove('js');document.body.classList.remove('is-loading')}});try{var p=l.pathname;if(/^\/(pt|es)\//.test(p))return;var s=localStorage.getItem('catta-lang');if(!s&&!/bot|crawl|spider|slurp/i.test(navigator.userAgent)){var b=(navigator.language||'').slice(0,2);if(b=='pt'||b=='es')s=b}if(s=='pt'||s=='es')l.replace('/'+s+p+l.search+l.hash)}catch(e){}})(document.documentElement,location)</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://cattastudios.com.br/#org", "name": "Catta Studios", "url": "https://cattastudios.com.br/", "logo": "https://cattastudios.com.br/assets/brand/icone-180.png", "image": "https://cattastudios.com.br/assets/img/og/default.jpg", "email": "gabrieldiasdev@proton.me", "telephone": "+5537998384627", "areaServed": {"@type": "Place", "name": "Worldwide"}, "knowsLanguage": ["en", "pt", "es"], "address": {"@type": "PostalAddress", "addressLocality": "Divinópolis", "addressRegion": "MG", "addressCountry": "BR"}, "founder": {"@type": "Person", "@id": "https://cattastudios.com.br/studio/#gabriel", "name": "Gabriel Dias", "jobTitle": "Founder and developer", "sameAs": ["https://github.com/berelels", "https://www.linkedin.com/in/berelels/"]}, "sameAs": ["https://www.instagram.com/berelels.dev/", "https://github.com/berelels", "https://www.linkedin.com/in/berelels/"]}, {"@type": "WebSite", "@id": "https://cattastudios.com.br/#site", "url": "https://cattastudios.com.br/", "name": "Catta Studios", "publisher": {"@id": "https://cattastudios.com.br/#org"}, "inLanguage": ["en", "pt-BR", "es"]}, {"@type": "WebPage", "@id": "https://cattastudios.com.br/pt/privacy/", "url": "https://cattastudios.com.br/pt/privacy/", "name": "Privacidade e cookies · Catta Studios", "description": "O que o site da Catta Studios guarda e carrega, quais terceiros recebem dados e quem é o responsável, em linguagem simples.", "inLanguage": "pt-BR", "isPartOf": {"@id": "https://cattastudios.com.br/#site"}, "about": {"@id": "https://cattastudios.com.br/#org"}}]}</script>
 </head>
@@ -47,10 +48,11 @@
 <section class="hero">
 <p class="eyebrow" data-fade="" data-i18n="pv.eyebrow">Privacidade</p>
 <h1 data-i18n="pv.h1" data-split="">O que este site guarda, carrega e não faz</h1>
-<p class="sub" data-fade="" data-i18n="pv.sub" data-if="noads">Resposta curta: não há analytics, anúncios nem cookies próprios. Atualizado em 16 de dezembro de 2026.</p>
+<p class="sub" data-fade="" data-i18n="pv.suba" data-if="ads">Resposta curta: nada é medido sem a sua permissão. Se você aceitar, o Google Ads registra que um anúncio virou conversa. Atualizado em 16 de dezembro de 2026.</p>
 </section>
 <div class="legal">
-<section data-if="noads"><h2 data-i18n="pv.s1">O que o site guarda?</h2><p data-i18n="pv.p1">Nenhum cookie próprio. Duas informações ficam no armazenamento local do seu navegador e nunca são enviadas para nós: <code>catta-lang</code>, o idioma que você escolheu, e <code>catta-cookie-notice</code>, que você fechou o aviso de cookies. Você pode apagá-las limpando os dados do site no navegador.</p></section>
+<section data-if="ads"><h2 data-i18n="pv.s1">O que o site guarda?</h2><p data-i18n="pv.p1a">Nenhum cookie sem a sua permissão. No armazenamento local do seu navegador ficam <code>catta-lang</code>, o idioma que você escolheu, e <code>catta-ads</code>, a sua resposta ao aviso de cookies. Se você aceitar a medição, a tag do Google também grava cookies que começam com <code>_gcl</code>, com o código do anúncio em que você clicou.</p></section>
+<section data-if="ads"><h2 data-i18n="pv.s7">Como funciona a medição de anúncios?</h2><p data-i18n="pv.p7">Ela só roda depois que você aceita. A tag do Google Ads recebe o endereço da página, dados técnicos do navegador, o código do anúncio e o aviso de que você abriu uma conversa com a gente. O texto da sua mensagem não é enviado ao Google, e a personalização de anúncios fica desligada. Você pode mudar de ideia quando quiser: <button class="link-u" data-consent-reset="" type="button">mudar minha escolha</button>.</p></section>
 <section><h2 data-i18n="pv.s2">O que acontece com o formulário de contato?</h2><p data-i18n="pv.p2">O formulário não envia nada para um servidor. Ele só abre o WhatsApp com o texto preenchido, e você decide se envia. Se enviar, recebemos sua mensagem e seu número, e usamos isso só para responder.</p></section>
 <section><h2 data-i18n="pv.s3">Quais terceiros recebem dados?</h2><p data-i18n="pv.p3">Os scripts das animações vêm do jsDelivr, que recebe seu endereço IP como em qualquer download. O site é hospedado no GitHub Pages, que pode registrar IP e dados técnicos da visita para segurança. As fontes ficam no próprio site, sem Google Fonts. Links externos, como Instagram e GitHub, seguem as políticas desses serviços quando você os abre. O WhatsApp só recebe dados quando você clica em um botão dele ou envia o formulário.</p></section>
 <section><h2 data-i18n="pv.s5">Quem é o responsável e quais são os meus direitos?</h2><p data-i18n="pv.p5">O responsável é Gabriel Dias, da Catta Studios, em Divinópolis, Minas Gerais, Brasil. Para pedir acesso, correção ou exclusão de dados, conforme a LGPD ou o GDPR, escreva para <a href="mailto:gabrieldiasdev@proton.me">gabrieldiasdev@proton.me</a>.</p></section>
@@ -68,9 +70,9 @@
   <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Flip.min.js" integrity="sha384-lg3+EgIwmxYq9YD4ix279pdUEasqmOS17fF+2mI/NEg6JHkawYaWYpJ6nKZenPOy" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" integrity="sha384-FKTX0CNJ8ngN1oGMBReVu7mvjTJyjFiD5etb1NKnYxc+8eFI2O0KWnksTN+oTFcu" crossorigin="anonymous"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/@barba/core@2.10.3/dist/barba.umd.js" integrity="sha384-T3/AkZI+fU7l5Ip18n7KLEi8r0LPLwiyIp0+anP6LuGlXmAwDS6l6YhmhJjiki/x" crossorigin="anonymous"></script>
-  <script defer src="/js/i18n.js?v=1797428624"></script>
-  <script defer src="/js/consent.js?v=1797428624"></script>
-  <script defer src="/js/glyphs.js?v=1797428624"></script>
-  <script defer src="/js/app.js?v=1797428624"></script>
+  <script defer src="/js/i18n.js?v=1797429137"></script>
+  <script defer src="/js/consent.js?v=1797429137"></script>
+  <script defer src="/js/glyphs.js?v=1797429137"></script>
+  <script defer src="/js/app.js?v=1797429137"></script>
 </body>
 </html>
